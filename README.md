@@ -1,0 +1,1 @@
+Stayeasy is a PG and hostel accommodation finder web application designed to help students easily find, view, and book suitable accommodations near their colleges. The platform also includes a buy & sell marketplace for essential items, making it a one-stop solution for students moving into PGs.
