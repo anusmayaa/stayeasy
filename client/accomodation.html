@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Accommodation Listings</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+body{
+	    background-image:url('pic13.jpg');
+	    background-size:cover;
+	    background-position:center;
+	    background-repeat: no-repeat;
+}
+
+        /* Accommodation Listings */
+#accommodationContainer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+    margin-top: 20px;
+}
+
+/* Individual Accommodation Card */
+.card {
+    width: 320px;
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    padding: 15px;
+    transition: transform 0.2s ease-in-out;
+}
+
+.card:hover {
+    transform: scale(1.03);
+}
+
+.details h2 {
+    font-size: 20px;
+    color: #2c4949;
+    margin-bottom: 5px;
+}
+
+.details p {
+    font-size: 14px;
+    color: #555;
+    margin-bottom: 5px;
+}
+
+.details .price {
+    font-size: 16px;
+    font-weight: bold;
+    color: #e63946;
+}
+
+hr {
+    margin: 10px 0;
+    border: none;
+    height: 1px;
+    background: #ddd;
+}
+
+/* Owner Info */
+.details p strong {
+    color: #2c4949;
+}
+/* Center the H1 Heading */
+h1 {
+    text-align: center;
+    font-size: 28px;
+    color: #2c4949;
+    margin-top: 20px;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+}
+.book-btn {
+    background-color: #e63946;
+    color: white;
+    padding: 10px 15px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+    width: 100%;
+    text-align: center;
+    transition: background-color 0.3s ease-in-out;
+    margin-top: 10px;
+}
+
+.book-btn:hover {
+    background-color: #d62839;
+}
+
+#logoutButton {
+    background-color: #d9534f;
+    padding: 8px 15px;
+    border: none;
+    border-radius: 5px;
+    font-size: 14px;
+    color: white;
+    cursor: pointer;
+    transition: background 0.3s ease-in-out, transform 0.2s ease-in-out;
+}
+
+#logoutButton:hover {
+    background-color: #c9302c;
+    transform: scale(1.05);
+}
+
+
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="navbar">
+        <span class="hamburger" onclick="toggleMenu()">&#9776;</span>
+        <div class="logo">Stayeasy</div>
+        <div id="authOptions">
+            <!-- Login/Signup buttons (Default) -->
+            <a href="login.html"><button>Login</button></a>
+            <a href="signup.html"><button>Sign Up</button></a>
+        </div>
+    
+        <div id="profileSection" style="display: none;">
+            
+            <span id="usernameDisplay"></span>
+	     <button id="logoutButton">Logout</button>
+        </div>
+    </div>
+    <div id="sideMenu" class="side-menu">
+        <a href="javascript:void(0)" class="close-btn" onclick="toggleMenu()">&times;</a>
+        <a href="userprofile.html">Profile</a>
+<a href="homepage.html">Home</a>
+        <div id="studentLinks" style="display: none;">
+            <a href="user_listings.html">My Listings</a>
+            <a href="buyproducts.html">Buy Items</a>
+            <a href="listproduct.html">Sell Items</a>
+        </div>
+        <div id="ownerLinks" style="display: none;">
+            <a href="addListing.html">List Property</a>
+            <a href="ownerlistings.html">My Properties</a>
+        </div>
+        <a href="aboutus.html">About Us</a>
+    </div>
+
+    <div id="sideMenu" class="side-menu">
+        <a href="javascript:void(0)" class="close-btn" onclick="toggleMenu()">&times;</a>
+        <a href="userprofile.html">Profile</a>
+<a href="homepage.html">Home</a>
+        <a href="mylisting.html">My Listings</a>
+        <a href="example.html">Buy Items</a>
+        <a href="listproduct.html">Sell Items</a>
+	<a href="aboutus.html">About Us</a>
+    </div>
+
+    <h1>Available Accommodations</h1>
+
+    <!-- Search Bar -->
+    <div class="search-bar">
+        <input type="text" id="searchInput" placeholder="Search by college name (e.g., Fergusson)">
+        <button onclick="fetchAccommodations()">Search</button>
+    </div>
+
+    <!-- Accommodations List -->
+    <div id="accommodationContainer"></div>
+</div>
+
+<script>
+    function toggleMenu() {
+            const sideMenu = document.getElementById('sideMenu');
+            sideMenu.classList.toggle('active');
+        }
+
+    async function checkLogin() {
+        let response = await fetch("../server/session_check.php");
+        let result = await response.json();
+
+        if (result.status === "success") {
+            document.getElementById("authOptions").style.display = "none";
+            document.getElementById("profileSection").style.display = "block";
+            document.getElementById("usernameDisplay").innerText = result.username;
+
+            if (result.user_type === "owner") {
+                document.getElementById("ownerLinks").style.display = "block";
+            } else {
+                document.getElementById("studentLinks").style.display = "block";
+            }
+        } else {
+            document.getElementById("authOptions").style.display = "block";
+            document.getElementById("profileSection").style.display = "none";
+        }
+    }
+
+    // Call the function when page loads
+    checkLogin();
+
+    document.getElementById("logoutButton").addEventListener("click", async function () {
+            let response = await fetch("../server/logout.php", { method: "GET" });
+            let result = await response.json();
+
+            alert(result.message);
+            window.location.href = "homepage.html";
+        });
+
+    
+    function getSearchQuery() {
+        let params = new URLSearchParams(window.location.search);
+        return params.get("search") || ""; // Get 'search' from URL
+    }
+
+
+    async function fetchAccommodations() {
+        let searchQuery = document.getElementById("searchInput").value;
+        let url = `../server/get_pgs.php?search=${encodeURIComponent(searchQuery)}`;
+
+        try {
+            let response = await fetch(url);
+            let result = await response.json();
+
+            let accommodationContainer = document.getElementById("accommodationContainer");
+            accommodationContainer.innerHTML = "";
+
+            if (result.status === "success" && result.accommodations.length > 0) {
+                result.accommodations.forEach(acc => {
+                    let accCard = `
+                        <div class="card">
+                            <div class="details">
+                                <h2>${acc.title}</h2>
+                                <p><strong>College:</strong> ${acc.college}</p>
+                                <p><strong>Address:</strong> ${acc.address}</p>
+                                <p><strong>Facilities:</strong> ${acc.facilities}</p>
+                                <p class="price">Rent: ₹${acc.rent.toLocaleString()}</p>
+                                <hr>
+                                <p><strong>Owner Name:</strong> ${acc.owner_name}</p>
+                                <p><strong>Contact:</strong> ${acc.owner_contact}</p>
+                                <button class="book-btn" onclick="redirectToBooking('${acc.title}', '${acc.address}', '${acc.rent}', '${acc.facilities}', '${acc.owner_name}', '${acc.owner_contact}')">Book Now</button>
+                            </div>
+                        </div>
+                    `;
+                    accommodationContainer.innerHTML += accCard;
+                });
+            } else {
+                accommodationContainer.innerHTML = "<p>No accommodations found for this location.</p>";
+            }
+        } catch (error) {
+            console.error("Error fetching accommodations:", error);
+            document.getElementById("accommodationContainer").innerHTML = "<p>Failed to load accommodations.</p>";
+        }
+    }
+
+// Function to Redirect to Booking Page with PG Details
+    function redirectToBooking(title, address, rent, facilities, owner_name, owner_contact) {
+        let url = `pgbooking.html?title=${encodeURIComponent(title)}&address=${encodeURIComponent(address)}&rent=${encodeURIComponent(rent)}&facilities=${encodeURIComponent(facilities)}&owner_name=${encodeURIComponent(owner_name)}&owner_contact=${encodeURIComponent(owner_contact)}`;
+        window.location.href = url;
+    }
+
+    fetchAccommodations();
+
+
+    document.getElementById("logoutButton").addEventListener("click", async function () {
+            let response = await fetch("../server/logout.php", { method: "GET" });
+            let result = await response.json();
+
+            alert(result.message);
+            window.location.href = "homepage.html";
+        });
+
+    function getSearchQuery() {
+        let params = new URLSearchParams(window.location.search);
+        let searchValue = params.get("query"); // Get 'query' from URL
+
+        if (searchValue) {
+            document.getElementById("searchInput").value = decodeURIComponent(searchValue);
+        }
+    }
+
+    getSearchQuery();
+</script>
+
+</body>
+</html>

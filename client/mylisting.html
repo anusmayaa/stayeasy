@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Listings - Stayeasy</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <!-- Navbar -->
+    <div class="navbar">
+        <span class="hamburger" onclick="toggleMenu()">&#9776;</span>
+        <div class="logo">Stayeasy</div>
+        <div id="authOptions">
+            <!-- Login/Signup buttons (Default) -->
+            <a href="login.html"><button>Login</button></a>
+            <a href="signup.html"><button>Sign Up</button></a>
+        </div>
+    
+        <div id="profileSection" style="display: none;">
+            
+            <span id="usernameDisplay"></span>
+            <button id="logoutButton">Logout</button>
+        </div>
+    </div>
+    <div id="sideMenu" class="side-menu">
+        <a href="javascript:void(0)" class="close-btn" onclick="toggleMenu()">&times;</a>
+        <a href="userprofile.html">Profile</a>
+<a href="homepage.html">Home</a>
+        <div id="studentLinks" style="display: none;">
+            <a href="user_listings.html">My Listings</a>
+            <a href="buyproducts.html">Buy Items</a>
+            <a href="listproduct.html">Sell Items</a>
+        </div>
+        <div id="ownerLinks" style="display: none;">
+            <a href="addListing.html">List Property</a>
+            <a href="ownerlistings.html">My Properties</a>
+        </div>
+        <a href="aboutus.html">About Us</a>
+    </div>
+
+    <!-- My Listings Section -->
+    <div class="listings-wrapper">
+        <h2>My Listed Items</h2>
+        <div class="listings">
+            <!-- Example Listing -->
+            <div class="listing-box">
+                <img src="item1.jpg" alt="Item Image 1" class="listing-image">
+                <div class="listing-details">
+                    <h3>Study Desk</h3>
+                    <p>Good condition study desk perfect for PGs or hostels.</p>
+                    <p class="price">$150</p>
+                </div>
+                <div class="listing-actions">
+                    <button class="edit-btn">Edit</button>
+                    <button class="delete-btn">Delete</button>
+                </div>
+            </div>
+
+            <!-- Another Example Listing -->
+            <div class="listing-box">
+                <img src="item2.jpg" alt="Item Image 2" class="listing-image">
+                <div class="listing-details">
+                    <h3>Used Laptop</h3>
+                    <p>Used laptop in working condition, 8GB RAM, 256GB SSD.</p>
+                    <p class="price">$300</p>
+                </div>
+                <div class="listing-actions">
+                    <button class="edit-btn">Edit</button>
+                    <button class="delete-btn">Delete</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <br><br><br><br><br><br>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2024 Stayeasy. All rights reserved.</p>
+    </footer>
+
+    <script>
+        function toggleMenu() {
+            const sideMenu = document.getElementById("sideMenu");
+            sideMenu.classList.toggle("active");
+        }
+
+        async function checkLogin() {
+            let response = await fetch("../server/session_check.php");
+            let result = await response.json();
+
+            if (result.status === "success") {
+                document.getElementById("authOptions").style.display = "none";
+                document.getElementById("profileSection").style.display = "block";
+                document.getElementById("usernameDisplay").innerText = result.username;
+
+                if (result.user_type === "owner") {
+                    document.getElementById("ownerLinks").style.display = "block";
+                } else {
+                    document.getElementById("studentLinks").style.display = "block";
+                }
+            } else {
+                document.getElementById("authOptions").style.display = "block";
+                document.getElementById("profileSection").style.display = "none";
+            }
+        }
+
+        // Call the function when page loads
+        checkLogin();
+
+        document.getElementById("logoutButton").addEventListener("click", async function () {
+            let response = await fetch("../server/logout.php", { method: "GET" });
+            let result = await response.json();
+
+            alert(result.message);
+            window.location.href = "homepage.html";
+        });
+        
+        async function getListings() {
+            let searchQuery = document.getElementById("searchInput").value;
+            let url = `../server/get_pgs.php?search=${encodeURIComponent(searchQuery)}`;
+
+            try {
+                let response = await fetch(url);
+                let result = await response.json();
+
+                let accommodationContainer = document.getElementById("accommodationContainer");
+                accommodationContainer.innerHTML = "";
+
+                if (result.status === "success" && result.accommodations.length > 0) {
+                    result.accommodations.forEach(acc => {
+                        let accCard = `
+                            <div class="card">
+                                <img src="images/house-placeholder.jpg" alt="Accommodation Image">
+                                <div class="details">
+                                    <h2>${acc.title}</h2>
+                                    <p><strong>College:</strong> ${acc.college}</p>
+                                    <p><strong>Address:</strong> ${acc.address}</p>
+                                    <p><strong>Facilities:</strong> ${acc.facilities}</p>
+                                    <p class="price">Rent: ₹${acc.rent.toLocaleString()}</p>
+                                    <hr>
+                                    <p><strong>Owner Name:</strong> ${acc.owner_name}</p>
+                                    <p><strong>Contact:</strong> ${acc.owner_contact}</p>
+                                </div>
+                            </div>
+                        `;
+                        accommodationContainer.innerHTML += accCard;
+                    });
+                } else {
+                    accommodationContainer.innerHTML = "<p>No accommodations found for this location.</p>";
+                }
+            } catch (error) {
+                console.error("Error fetching accommodations:", error);
+                document.getElementById("accommodationContainer").innerHTML = "<p>Failed to load accommodations.</p>";
+            }
+        }
+    </script>
+</body>
+
+</html>

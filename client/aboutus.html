@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stayeasy - About Us</title>
+    <style>
+        /* General Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+	    
+
+        }
+
+        body {
+            background-color: #f0ece4;
+            color: #333;
+	    background-image:url('pic2.jpg');
+	    background-size:cover;
+	    background-position:center;
+	    background-repeat: no-repeat;
+	   /* background: url("pexels-john-tekeridis-21837-1428348.jpg") no-repeat center center/cover;*/
+
+        }
+
+        /* Navbar */
+        /* Navbar */
+        .navbar {
+            background-color: #2f2d2e;
+            color: white;
+            padding: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            position: sticky;  /* Make it sticky */
+            top: 0;  /* Stick it to the top */
+            z-index: 1000;  /* Ensure it's on top of other elements */
+        }
+
+
+        .navbar .hamburger {
+            position: absolute;
+            left: 15px;
+            font-size: 30px;
+            cursor: pointer;
+            color: white;
+        }
+
+        .navbar .logo {
+            font-size: 28px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            flex-grow: 1;
+            text-align: center;
+  
+        }
+
+        .auth-buttons {
+            margin-left: auto;
+            display: flex;
+            gap: 10px;
+        }
+
+        .auth-buttons button {
+            padding: 10px 15px;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 16px;
+            color: white;
+            background-color: #79b198;
+            transition: background-color 0.3s;
+        }
+
+        .auth-buttons button:hover {
+            background-color: #2c4949;
+        }
+	         /* Side Menu */
+        .side-menu {
+            height: 100%;
+            width: 0;
+            position: fixed;
+            top: 0;
+            left: 0;
+            background-color: #2f2d2e;
+            overflow-x: hidden;
+            transition: 0.5s;
+            padding-top: 60px;
+            box-shadow: 5px 0 15px rgba(0, 0, 0, 0.2);
+            z-index: 2000;  /* Ensure this is on top */
+        }
+
+        /* Trigger the side menu */
+        #sideMenu.active {
+            width: 250px;
+        }
+
+        .side-menu a {
+            padding: 15px 25px;
+            text-decoration: none;
+            font-size: 20px;
+            color: white;
+            display: block;
+            transition: 0.3s;
+        }
+
+        .side-menu a:hover {
+            background-color: #c9b180;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 15px;
+            right: 25px;
+            font-size: 36px;
+            color: white;
+        }
+
+        #sideMenu.active {
+            width: 250px;
+        }
+
+
+
+        /* About Section */
+        .about-wrapper {
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 30px;
+            background-color: #eae4d4;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .about-wrapper h2 {
+            font-size: 28px;
+            text-align: center;
+            color: #2c4949;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+        }
+
+        .about-wrapper p {
+            font-size: 16px;
+            color: #333;
+            margin-bottom: 20px;
+            line-height: 1.6;
+            text-align: justify;
+        }
+
+        .about-wrapper .fun-facts {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            margin-top: 20px;
+        }
+
+        .about-wrapper .fun-facts div {
+            flex: 1 1 30%;
+            margin: 10px;
+            padding: 20px;
+            background-color: #79b198;
+            color: white;
+            border-radius: 10px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+            text-align: center;
+            transition: transform 0.3s;
+        }
+
+        .about-wrapper .fun-facts div:hover {
+            transform: scale(1.05);
+        }
+
+        /* Footer */
+        footer {
+            background-color: #2f2d2e;
+            color: white;
+            text-align: center;
+            padding: 20px 0;
+            position: fixed;
+            width: 100%;
+            box-shadow: 0 -2px 5px rgba(0, 0, 0, 0.2);
+		   margin-top:auto;
+        }
+
+        footer p {
+            margin: 0;
+            font-size: 16px;
+            letter-spacing: 1.2px;
+        }
+
+        /* Responsive */
+        @media screen and (max-width: 768px) {
+            .navbar .logo {
+                font-size: 24px;
+            }
+
+            .about-wrapper {
+                margin: 20px;
+                padding: 20px;
+            }
+
+            .about-wrapper h2 {
+                font-size: 24px;
+            }
+
+            footer {
+		margin-top:auto;
+                padding: 15px 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        
+               <div class="hamburger" onclick="toggleMenu()">☰</div>
+
+        </div>
+        <div class="logo">Stayeasy</div>
+     <!--   <div class="auth-buttons">
+            <button class="login-button">Login</button>
+            <button class="signup-button">Sign Up</button>
+     </div> -->
+          <!-- Side Menu -->
+    <div id="sideMenu" class="side-menu">
+        <a href="javascript:void(0)" class="close-btn" onclick="toggleMenu()">&times;</a>
+        <a href="userprofile.html">Profile</a>
+	<!--<a href="homepage.html">Home</a>-->
+        <a href="homepage.html">Home</a>
+        <a href="marketplace.html">Buy Items</a>
+        <a href="listproduct.html">Sell Items</a>
+        <a href="aboutus.html">About Us</a>
+
+    </div>
+
+    </nav>
+
+    <!-- About Section -->
+    <div class="about-wrapper">
+        <h2>About Us</h2>
+        <p>Welcome to Stayeasy! We are your ultimate companion for finding perfect accommodations and essential items while pursuing your dreams. Whether you're a student moving to a new city or just someone looking for a change, we've got you covered!</p>
+
+        <p>At Stayeasy, we believe in making your transition as seamless as possible. Our platform offers a wide range of options, from cozy PGs to spacious apartments, ensuring you find a home that fits your needs and budget.</p>
+
+        <p>But that’s not all! Stayeasy is not just about accommodation. We also provide a vibrant marketplace for buying and selling essential items. Whether you’re looking to declutter or find the perfect second-hand gem, our platform is designed to help you connect with others in your community. Join our buy/sell community and discover amazing deals on electronics, books, and more!</p>
+
+        <div class="fun-facts">
+            <div>
+                <h3>&#x1F31F; 1000+</h3>
+                <p>Happy Customers</p>
+            </div>
+            <div>
+                <h3>&#x1F3E0; 500+</h3>
+                <p>Accommodations Listed</p>
+            </div>
+            <div>
+                <h3>&#x1F6D2; 300+</h3>
+                <p>Items for Sale</p>
+            </div>
+            
+        </div>
+    </div>
+    <br><br><br><br><br><br><br>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2024 Stayeasy. All rights reserved.</p>
+    </footer>
+
+    <script>
+        function toggleMenu() {
+            const sideMenu = document.getElementById("sideMenu");
+            sideMenu.classList.toggle("active");
+        }
+    </script>
+</body>
+
+</html>

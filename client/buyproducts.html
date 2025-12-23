@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stayeasy - Buy Products</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+	 body {
+            background-color: #f9f6f0;
+            color: #333;
+	    background-image:url('pic.jpg');
+	    background-size:cover;
+	    background-position:center;
+	    background-repeat: no-repeat;
+        }
+	
+        /* Page Container */
+.categories-container {
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 20px;
+    background-color: #eae4d4;
+
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+
+    text-align: center;
+}
+
+.categories-container h2 {
+    font-size: 28px;
+    color: #2c4949;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+}
+
+/* Product Listings - Cards */
+.product-list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+}
+
+.product {
+    background-color: #fff;
+    padding: 20px;
+    width: 300px;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.product:hover {
+    transform: scale(1.03);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.product p {
+    margin: 5px 0;
+}
+
+.price {
+    font-weight: bold;
+    font-size: 18px;
+    color: #2c4949;
+}
+
+/* Buttons */
+button {
+    padding: 10px 15px;
+    margin-top: 10px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: background-color 0.3s, transform 0.3s;
+}
+
+button:hover {
+    transform: scale(1.05);
+}
+
+button:nth-child(1) {
+    background-color: #79b198;
+    color: white;
+}
+
+button:nth-child(1):hover {
+    background-color: #2c4949;
+}
+
+/* Footer */
+footer {
+    background-color: #2f2d2e;
+    color: white;
+    text-align: center;
+    padding: 20px 0;
+    position: relative;
+    width: 100%;
+    box-shadow: 0 -2px 5px rgba(0, 0, 0, 0.2);
+}
+
+footer p {
+    margin: 0;
+    font-size: 16px;
+    letter-spacing: 1.2px;
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 768px) {
+    .product-list {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .product {
+        width: 90%;
+    }
+}
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <div class="navbar">
+        <span class="hamburger" onclick="toggleMenu()">&#9776;</span>
+        <div class="logo">Stayeasy</div>
+        <div id="authOptions">
+            <!-- Login/Signup buttons (Default) -->
+            <a href="login.html"><button>Login</button></a>
+            <a href="signup.html"><button>Sign Up</button></a>
+        </div>
+    
+        <div id="profileSection" style="display: none;">
+            
+            <span id="usernameDisplay"></span>
+	     <button id="logoutButton">Logout</button>
+        </div>
+    </div>
+
+    <!-- Side Menu -->
+    <div id="sideMenu" class="side-menu">
+        <a href="javascript:void(0)" class="close-btn" onclick="toggleMenu()">&times;</a>
+        <a href="userprofile.html">Profile</a>
+        <a href="homepage.html">Home</a>
+        <div id="studentLinks" style="display: none;">
+            <a href="user_listings.html">My Listings</a>
+            <a href="buyproducts.html">Buy Items</a>
+            <a href="listproduct.html">Sell Items</a>
+        </div>
+        <div id="ownerLinks" style="display: none;">
+            <a href="addListing.html">List Property</a>
+            <a href="ownerlistings.html">My Properties</a>
+        </div>
+        <a href="aboutus.html">About Us</a>
+    </div>
+
+    <!-- Page Content -->
+    <div class="categories-container">
+        <h2>Available Products for Purchase</h2>
+        <div class="product-list" id="productList"></div>
+    </div>
+
+    <!-- Footer 
+    <footer>
+        <p>&copy; 2024 Stayeasy. All rights reserved.</p>
+    </footer>-->
+
+    <script>
+        function toggleMenu() {
+            const sideMenu = document.getElementById("sideMenu");
+            sideMenu.classList.toggle("active");
+        }
+
+        async function checkLogin() {
+            let response = await fetch("../server/session_check.php");
+            let result = await response.json();
+
+            if (result.status === "success") {
+                document.getElementById("authOptions").style.display = "none";
+                document.getElementById("profileSection").style.display = "block";
+                document.getElementById("usernameDisplay").innerText = result.username;
+
+                if (result.user_type === "owner") {
+                    document.getElementById("ownerLinks").style.display = "block";
+                } else {
+                    document.getElementById("studentLinks").style.display = "block";
+                }
+            } else {
+                document.getElementById("authOptions").style.display = "block";
+                document.getElementById("profileSection").style.display = "none";
+            }
+        }
+
+        // Call the function when page loads
+        checkLogin();
+
+        document.getElementById("logoutButton").addEventListener("click", async function () {
+            let response = await fetch("../server/logout.php", { method: "GET" });
+            let result = await response.json();
+
+            alert(result.message);
+            window.location.href = "homepage.html";
+        });
+
+        async function fetchProducts() {
+            try {
+                let response = await fetch("../server/get_items.php");
+                let result = await response.json();
+                let productList = document.getElementById("productList");
+
+                if (result.status === "success" && result.items.length > 0) {
+                    productList.innerHTML = result.items.map(item => `
+                        <div class="product">
+                            <p><strong>${item.product_name}</strong></p>
+                            <p class="price">₹${item.price}</p>
+                            <p>${item.description}</p>
+                            <p><strong>Owner:</strong> ${item.owner_name}</p>
+                            <p><strong>Contact:</strong> ${item.contact_details}</p>
+                        </div>
+                    `).join('');
+                } else {
+                    productList.innerHTML = "<p>No products available for purchase.</p>";
+                }
+            } catch (error) {
+                console.error("Error fetching products:", error);
+                document.getElementById("productList").innerHTML = "<p>Failed to load products.</p>";
+            }
+        }
+
+        // Fetch products on page load
+        fetchProducts();
+    </script>
+
+</body>
+</html>

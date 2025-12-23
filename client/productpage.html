@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products Page - StayEasy Marketplace</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    
+    <!-- Navbar -->
+    <div class="navbar">
+        <span class="hamburger" onclick="toggleMenu()">&#9776;</span>
+        <div class="logo">Stayeasy</div>
+        <div id="authOptions">
+            <!-- Login/Signup buttons (Default) -->
+            <a href="login.html"><button>Login</button></a>
+            <a href="signup.html"><button>Sign Up</button></a>
+        </div>
+    
+        <div id="profileSection" style="display: none;">
+            
+            <span id="usernameDisplay"></span>
+            <button id="logoutButton">Logout</button>
+        </div>
+    </div>
+
+    <!-- Search Bar -->
+    <div class="search-bar">
+        <input type="text" placeholder="Search for Products...">
+        <button>Search</button>
+    </div>
+
+    <!-- Side Menu -->
+    <div id="sideMenu" class="side-menu">
+        <a href="javascript:void(0)" class="close-btn" onclick="toggleMenu()">&times;</a>
+        <a href="userprofile.html">Profile</a>
+<a href="homepage.html">Home</a>
+        <a href="homepage.html">Home</a>
+	<a href="mylisting.html">My Listings</a>
+        <a href="example.html">Buy Items</a>
+        <a href="listproduct.html">Sell Items</a>
+        <a href="aboutus.html">About Us</a>
+
+    </div>
+
+    <!-- Main Content Section -->
+    <div class="main-content">
+        
+        <!-- Filter Sidebar -->
+        <aside class="filter-sidebar">
+            <h3>Filters</h3>
+            <div>
+                <label>Price Range:</label>
+                <select>
+                    <option value="0-500">₹0 - ₹500</option>
+                    <option value="500-1000">₹500 - ₹1,000</option>
+                    <option value="1000-5000">₹1,000 - ₹5,000</option>
+                    <option value="5000-10000">₹5,000 - ₹10,000</option>
+                    <option value="10000+">₹10,000+</option>
+                </select>
+            </div>
+           <!-- <div>
+                <label>Brand:</label>
+                <select>
+                    <option>All Brands</option>
+                    <option>Brand 1</option>
+                    <option>Brand 2</option>
+                    <option>Brand 3</option>
+                </select>
+            </div>
+            <div>
+                <label>Years Old:</label>
+                <select>
+                    <option>0-1 Year</option>
+                    <option>1-2 Years</option>
+                    <option>2-3 Years</option>
+                    <option>3+ Years</option>
+                </select>
+	    </div>-->
+        </aside>
+
+        <!-- Product List Section -->
+        <section class="product-list">
+            <div class="product-item">
+                <img src="foldable cot.jpeg" alt="foldable cot">
+                <div class="product-details">
+                    <h4>Foldable-cot</h4>
+                    <p class="price">Price: ₹1500</p>
+                    <div class="product-description">
+                        <p>Description:Details:
+                            Condition: Gently used, well-maintained
+                             Material: Steel
+                             Dimensions: 5*6
+                             Color: Wooden
+                            Additional Features:Foldable Cot
+                            Price: 1500 (Negotiable)  
+                            Contact: [Insert contact information].</p>
+                    </div>
+                    <button class="buy-now-button">Buy Now</button>
+                </div>
+            </div>
+
+            <div class="product-item">
+                <img src="tabel chair set.jpeg" alt="table chair set">
+                <div class="product-details">
+                    <h4>Table-Chair set</h4>
+                    <p class="price">Price: ₹1700</p>
+                    <div class="product-description">
+                        <p>Description:Details:
+                            Condition: Gently used, well-maintained
+                             Material: wood
+                             Dimensions: 5*6
+                             Color: Wooden
+                            Additional Features:Table-Chair set
+                            Price: 1700 (Negotiable)
+                            Contact: [Insert contact information].</p>
+                    </div>
+                    <button class="buy-now-button">Buy Now</button>
+                </div>
+            </div>
+
+            <div class="product-item">
+                <img src="fold table.jpeg" alt="study-table">
+                <div class="product-details">
+                    <h4>Study-Table</h4>
+                    <p class="price">Price: ₹1000</p>
+                    <div class="product-description">
+                        <p>Description:Details:
+                            Condition: Gently used, well-maintained
+                             Material: steel
+                             Dimensions: 5*6
+                             Color: steel
+                            Additional Features:Foldable table
+                            Price: 1000 (Negotiable)
+                             Contact: [Insert contact information].</p>
+                    </div>
+                    <button class="buy-now-button">Buy Now</button>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer Section -->
+    <footer>
+        <div>Contact Us | FAQs | Policies | Terms and  Conditions</div>
+        <div>Follow us: LinkedIn, Instagram, Facebook</div>
+    </footer>
+
+    <!-- JavaScript for Hamburger Menu -->
+    <script>
+        function toggleMenu() {
+            const sideMenu = document.getElementById("sideMenu");
+            sideMenu.classList.toggle("active");
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stayeasy - Book Accommodation</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        /* General Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: #f0ece4;
+            color: #333;
+	    background-image:url('pic13.jpg');
+	    background-size:cover;
+	    background-position:center;
+	    background-repeat: no-repeat;
+        }
+
+        /* Navbar */
+        .navbar {
+            background-color: #2f2d2e;
+            color: white;
+            padding: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            position: sticky;  /* Make it sticky */
+            top: 0;  /* Stick it to the top */
+            z-index: 1000;  /* Ensure it's on top of other elements */
+        }
+
+
+        .navbar .hamburger {
+            position: absolute;
+            left: 15px;
+            font-size: 30px;
+            cursor: pointer;
+            color: white;
+        }
+
+        .navbar .logo {
+            font-size: 28px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin: 0 auto;
+            padding-left: 20px;
+        }
+
+        .auth-buttons {
+            margin-left: auto;
+            display: flex;
+            gap: 10px;
+        }
+
+        .auth-buttons button {
+            padding: 10px 15px;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 16px;
+            color: white;
+            background-color: #79b198;
+            transition: background-color 0.3s;
+        }
+
+        .auth-buttons button:hover {
+            background-color: #2c4949;
+        }
+
+        /* Side Menu */
+        .side-menu {
+            height: 100%;
+            width: 0;
+            position: fixed;
+            top: 0;
+            left: 0;
+            background-color: #2f2d2e;
+            overflow-x: hidden;
+            transition: 0.5s;
+            padding-top: 60px;
+            box-shadow: 5px 0 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .side-menu a {
+            padding: 15px 25px;
+            text-decoration: none;
+            font-size: 20px;
+            color: white;
+            display: block;
+            transition: 0.3s;
+        }
+
+        .side-menu a:hover {
+            background-color: #c9b180;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 15px;
+            right: 25px;
+            font-size: 36px;
+            color: white;
+        }
+
+        #sideMenu.active {
+            width: 250px;
+        }
+
+        /* PG Details Section */
+        .pg-details {
+            max-width: 600px;
+            margin: 20px auto;
+            padding: 20px;
+            background-color: #e6e0d6;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .pg-details h3 {
+            font-size: 24px;
+            color: #2c4949;
+            margin-bottom: 10px;
+        }
+
+        .pg-details p {
+            font-size: 16px;
+            color: #333;
+        }
+
+        .pg-details .rent {
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        /* Booking Form */
+        .booking-wrapper {
+            max-width: 600px;
+            margin: 20px auto;
+            padding: 30px;
+            background-color: #eae4d4;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .booking-wrapper h2 {
+            font-size: 28px;
+            text-align: center;
+            color: #2c4949;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+        }
+
+        .booking-form {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .booking-form label {
+            font-size: 16px;
+            color: #2c4949;
+        }
+
+        .booking-form input,
+        .booking-form select,
+        .booking-form textarea {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 10px;
+            background-color: #e6e0d6;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            outline: none;
+            font-size: 16px;
+            color: #333;
+            transition: background-color 0.3s ease;
+        }
+
+        .booking-form input:focus,
+        .booking-form select:focus,
+        .booking-form textarea:focus {
+            background-color: #f0e9d7;
+        }
+
+        .booking-form input[type="submit"] {
+            background-color: #79b198;
+            color: white;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .booking-form input[type="submit"]:hover {
+            background-color: #2c4949;
+        }
+
+        .booking-form textarea {
+            resize: none;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #2f2d2e;
+            color: white;
+            text-align: center;
+            padding: 20px 0;
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            box-shadow: 0 -2px 5px rgba(0, 0, 0, 0.2);
+        }
+
+        footer p {
+            margin: 0;
+            font-size: 16px;
+            letter-spacing: 1.2px;
+        }
+
+        /* Responsive */
+        @media screen and (max-width: 768px) {
+            .navbar .logo {
+                font-size: 24px;
+            }
+
+            .booking-wrapper {
+                margin: 20px;
+                padding: 20px;
+            }
+
+            .booking-wrapper h2 {
+                font-size: 24px;
+            }
+
+            footer {
+                padding: 15px 0;
+            }
+        }
+
+        #logoutButton {
+    background-color: #d9534f;
+    padding: 8px 15px;
+    border: none;
+    border-radius: 5px;
+    font-size: 14px;
+    color: white;
+    cursor: pointer;
+    transition: background 0.3s ease-in-out, transform 0.2s ease-in-out;
+}
+
+#logoutButton:hover {
+    background-color: #c9302c;
+    transform: scale(1.05);
+}
+
+    </style>
+</head>
+
+<body>
+    <!-- Navbar -->
+    <div class="navbar">
+        <span class="hamburger" onclick="toggleMenu()">&#9776;</span>
+        <div class="logo">Stayeasy</div>
+        <div id="authOptions">
+            <!-- Login/Signup buttons (Default) -->
+            <a href="login.html"><button>Login</button></a>
+            <a href="signup.html"><button>Sign Up</button></a>
+        </div>
+    
+        <div id="profileSection" style="display: none;">
+            <!--  -->
+            <span id="usernameDisplay"></span>
+            <button id="logoutButton">Logout</button>
+        </div>
+    </div>
+
+    <!-- Side Menu -->
+    <div id="sideMenu" class="side-menu">
+        <a href="javascript:void(0)" class="close-btn" onclick="toggleMenu()">&times;</a>
+        <a href="userprofile.html">Profile</a>
+        <a href="homepage.html">Home</a>
+        <div id="studentLinks" style="display: none;">
+            <a href="user_listings.html">My Listings</a>
+            <a href="buyproducts.html">Buy Items</a>
+            <a href="listproduct.html">Sell Items</a>
+        </div>
+        <div id="ownerLinks" style="display: none;">
+            <a href="addListing.html">List Property</a>
+            <a href="ownerlistings.html">My Properties</a>
+        </div>
+        <a href="aboutus.html">About Us</a>
+    </div>
+
+    <!-- PG Details Section -->
+    <div class="pg-details">
+        <h3>Booking PG: [PG Name]</h3>
+        <p><strong>Location:</strong> [PG Location]</p>
+        <p><strong>Rent:</strong> <span class="rent">[Rent Amount] per month</span></p>
+        <p><strong>Facilities:</strong> [PG Facilities]</p>
+        <p><strong>Contact Owner:</strong> [Owner Contact]</p>
+    </div>
+
+    <!-- Booking Form -->
+    <div class="booking-wrapper">
+        <h2>Book Your Accommodation</h2>
+        <form class="booking-form">
+            <label for="name">Name:</label>
+            <input type="text" id="name" name="name" placeholder="Enter your name" pattern="^[A-Za-z ]+$" title="Enter valid name" required>
+
+            <label for="contact">Contact Number:</label>
+            <input type="tel" id="contact" name="contact" placeholder="Enter your contact number" pattern="[0-9]{10}" title="Enter a valid 10-digit number" required>
+
+            <label for="email">Email:</label>
+            <input type="email" id="email" name="email" placeholder="Enter your email" required>
+
+            <label for="move-date">Moving Date:</label>
+            <input type="date" id="move-date" name="move-date" required>
+
+            <label for="accommodation-type">Accommodation Type:</label>
+            <select id="accommodation-type" name="accommodation-type" required>
+                <option value="">Select type</option>
+                <option value="1bhk">1 BHK</option>
+                <option value="2bhk">2 BHK</option>
+                <option value="shared">Shared</option>
+            </select>
+
+            <label for="notes">Any specific requests?</label>
+            <textarea id="notes" name="notes" placeholder="Additional notes..." rows="5"></textarea>
+
+            <input type="submit" value="Confirm Booking">
+        </form>
+    </div>
+    <br><br><br>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2024 Stayeasy. All rights reserved.</p>
+    </footer>
+
+    <script>
+        function toggleMenu() {
+            const sideMenu = document.getElementById('sideMenu');
+            sideMenu.classList.toggle('active');
+        }
+
+        async function checkLogin() {
+            let response = await fetch("../server/session_check.php");
+            let result = await response.json();
+
+            if (result.status === "success") {
+                document.getElementById("authOptions").style.display = "none";
+                document.getElementById("profileSection").style.display = "block";
+                document.getElementById("usernameDisplay").innerText = result.username;
+
+                if (result.user_type === "owner") {
+                    document.getElementById("ownerLinks").style.display = "block";
+                } else {
+                    document.getElementById("studentLinks").style.display = "block";
+                }
+            } else {
+                document.getElementById("authOptions").style.display = "block";
+                document.getElementById("profileSection").style.display = "none";
+            }
+        }
+
+        // Call the function when page loads
+        checkLogin();
+	  document.getElementById("logoutButton").addEventListener("click", async function () {
+            let response = await fetch("../server/logout.php", { method: "GET" });
+            let result = await response.json();
+
+            alert(result.message);
+            window.location.href = "homepage.html";
+        });
+
+
+
+        function getBookingDetails() {
+            let params = new URLSearchParams(window.location.search);
+            
+            let title = params.get("title") ? decodeURIComponent(params.get("title")) : "N/A";
+            let address = params.get("address") ? decodeURIComponent(params.get("address")) : "N/A";
+            let rent = params.get("rent") ? decodeURIComponent(params.get("rent")) : "N/A";
+            let facilities = params.get("facilities") ? decodeURIComponent(params.get("facilities")) : "N/A";
+            let owner_name = params.get("owner_name") ? decodeURIComponent(params.get("owner_name")) : "N/A";
+            let owner_contact = params.get("owner_contact") ? decodeURIComponent(params.get("owner_contact")) : "N/A";
+
+            document.querySelector(".pg-details h3").innerHTML = `Booking PG: ${title}`;
+            document.querySelector(".pg-details p:nth-of-type(1)").innerHTML = `<strong>Location:</strong> ${address}`;
+            document.querySelector(".pg-details p:nth-of-type(2)").innerHTML = `<strong>Rent:</strong> <span class="rent">₹${rent} per month</span>`;
+            document.querySelector(".pg-details p:nth-of-type(3)").innerHTML = `<strong>Facilities:</strong> ${facilities}`;
+            document.querySelector(".pg-details p:nth-of-type(4)").innerHTML = `<strong>Contact Owner:</strong> ${owner_name} - ${owner_contact}`;
+        }
+
+
+        document.addEventListener("DOMContentLoaded", getBookingDetails);
+
+        document.querySelector(".booking-form").addEventListener("submit", async function (e) {
+            e.preventDefault();
+
+            let params = new URLSearchParams(window.location.search);
+            let formData = new FormData(this);
+
+            // Retrieve and append PG details from URL
+            formData.append("pg_title", params.get("title") || "");
+            formData.append("address", params.get("address") || "");
+            formData.append("rent", params.get("rent") || "");
+            formData.append("facilities", params.get("facilities") || "");
+            formData.append("owner_name", params.get("owner_name") || "");
+            formData.append("owner_contact", params.get("owner_contact") || "");
+
+            // Ensure these values exist in the form
+            formData.append("tenant_name", document.getElementById("name").value);
+            formData.append("tenant_contact", document.getElementById("contact").value);
+            formData.append("move_date", document.getElementById("move-date").value);
+            formData.append("accommodation_type", document.getElementById("accommodation-type").value);
+            formData.append("notes", document.getElementById("notes").value);
+
+            let response = await fetch("../server/book_pg.php", {
+                method: "POST",
+                body: formData
+            });
+
+            let result = await response.json();
+            alert(result.message);
+
+            if (result.status === "success") {
+                window.location.href = "homepage.html";
+            }
+        });
+	    window.onload = function () {
+      const today = new Date();
+      today.setDate(today.getDate()); // Add 6 days to today's date
+      const minDate = today.toISOString().split("T")[0]; // Format it as YYYY-MM-DD
+      document.getElementById("move-date").setAttribute("min", minDate);
+    };
+
+        
+    </script>
+</body>
+

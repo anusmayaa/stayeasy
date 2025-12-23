@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Properties - Stayeasy Marketplace</title>
+    <link rel="stylesheet" href="styles.css"> <!-- Keep existing CSS -->
+    <style>
+	body {
+          
+	    background-image:url('pic13.jpg');
+	    background-size:cover;
+	    background-position:center;
+	    background-repeat: no-repeat;
+        }
+        /* General Styling */
+    .categories-container {
+        max-width: 1200px;
+        margin: 40px auto;
+        padding: 20px;
+        background-color: #f9f9f9;
+        border-radius: 10px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        text-align: center;
+    }
+
+    .categories-container h2 {
+        color: #2c3e50;
+        font-size: 28px;
+        margin-bottom: 20px;
+    }
+
+    /* Property List */
+    .property-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 20px;
+        justify-content: center;
+    }
+
+    /* Property Card */
+    .property {
+        background: white;
+        padding: 20px;
+        border-radius: 10px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        width: 300px;
+        text-align: center;
+        transition: transform 0.3s;
+    }
+
+    .property:hover {
+        transform: translateY(-5px);
+    }
+
+    .property p {
+        margin: 8px 0;
+        font-size: 14px;
+        color: #555;
+    }
+
+    .property .price {
+        font-size: 18px;
+        font-weight: bold;
+        color: #27ae60;
+    }
+
+    /* Buttons */
+    .property button {
+        width: 48%;
+        padding: 10px;
+        margin-top: 10px;
+        border: none;
+        border-radius: 5px;
+        font-size: 14px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    .property button:first-of-type {
+        background-color: #3498db;
+        color: white;
+    }
+
+    .property button:first-of-type:hover {
+        background-color: #2980b9;
+    }
+
+    .property button:last-of-type {
+        background-color: #e74c3c;
+        color: white;
+    }
+
+    .property button:last-of-type:hover {
+        background-color: #c0392b;
+    }
+
+    /* Modal Styling */
+    .modal {
+        display: none;
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        background: white;
+        padding: 20px;
+        border-radius: 10px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        width: 400px;
+        max-width: 90%;
+    }
+
+    .modal-content h2 {
+        margin-bottom: 15px;
+        color: #2c3e50;
+        text-align: center;
+    }
+
+    .modal-content input, 
+    .modal-content textarea, 
+    .modal-content select {
+        width: 100%;
+        padding: 10px;
+        margin-bottom: 10px;
+        border: 1px solid #ddd;
+        border-radius: 5px;
+        font-size: 14px;
+    }
+
+    .modal-content button {
+        width: 48%;
+        padding: 10px;
+        border: none;
+        border-radius: 5px;
+        font-size: 14px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    .modal-content button:first-of-type {
+        background-color: #27ae60;
+        color: white;
+    }
+
+    .modal-content button:first-of-type:hover {
+        background-color: #219150;
+    }
+
+    .modal-content button:last-of-type {
+        background-color: #e74c3c;
+        color: white;
+    }
+
+    .modal-content button:last-of-type:hover {
+        background-color: #c0392b;
+    }
+
+    #logoutButton {
+        background-color: #d9534f;
+        padding: 8px 15px;
+        border: none;
+        border-radius: 5px;
+        font-size: 14px;
+        color: white;
+        cursor: pointer;
+        transition: background 0.3s ease-in-out, transform 0.2s ease-in-out;
+    }
+    
+    #logoutButton:hover {
+        background-color: #c9302c;
+        transform: scale(1.05);
+    }
+
+
+
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <div class="navbar">
+        <span class="hamburger" onclick="toggleMenu()">&#9776;</span>
+        <div class="logo">Stayeasy</div>
+        <div id="authOptions">
+            <!-- Login/Signup buttons (Default) -->
+            <a href="login.html"><button>Login</button></a>
+            <a href="signup.html"><button>Sign Up</button></a>
+        </div>
+    
+        <div id="profileSection" style="display: none;">
+            
+            <span id="usernameDisplay"></span>
+            <button id="logoutButton">Logout</button>
+        </div>
+    </div>
+    
+    <!-- Side Menu -->
+    <div id="sideMenu" class="side-menu">
+        <a href="javascript:void(0)" class="close-btn" onclick="toggleMenu()">&times;</a>
+        <a href="userprofile.html">Profile</a>
+<a href="homepage.html">Home</a>
+        <div id="studentLinks" style="display: none;">
+            <a href="user_listings.html">My Listings</a>
+            <a href="buyproducts.html">Buy Items</a>
+            <a href="listproduct.html">Sell Items</a>
+        </div>
+        <div id="ownerLinks" style="display: none;">
+            <a href="addListing.html">List Property</a>
+            <a href="ownerlistings.html">My Properties</a>
+        </div>
+        <a href="aboutus.html">About Us</a>
+    </div>
+
+    <!-- Page Content -->
+    <div class="categories-container">
+        <h2>My Listed Properties</h2>
+        <div class="property-list" id="myProperties"></div>
+    </div>
+
+    <!-- Edit Property Modal -->
+    <div id="editModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <h2>Edit Property</h2>
+            
+            <!-- Hidden Fields -->
+            <input type="hidden" id="edit-property-id">
+            <input type="hidden" id="edit-owner-id">
+    
+            <div class="form-group">
+                <label for="edit-title">Title</label>
+                <input type="text" id="edit-title" required>
+            </div>
+    
+            <div class="form-group">
+                <label for="edit-description">Description</label>
+                <textarea id="edit-description" required></textarea>
+            </div>
+    
+            <div class="form-group">
+                <label for="edit-college">College</label>
+                <input type="text" id="edit-college" required>
+            </div>
+    
+            <div class="form-group">
+                <label for="edit-rent">Rent</label>
+                <input type="number" id="edit-rent" required>
+            </div>
+    
+            <div class="form-group">
+                <label for="edit-address">Address</label>
+                <input type="text" id="edit-address" required>
+            </div>
+    
+            <div class="form-group">
+                <label for="edit-facilities">Facilities</label>
+                <textarea id="edit-facilities" required></textarea>
+            </div>
+    
+            <div class="form-group">
+                <label for="edit-contact">Contact</label>
+                <input type="text" id="edit-contact" required>
+            </div>
+    
+            <button onclick="updateProperty()">Update</button>
+            <button onclick="closeModal()">Cancel</button>
+        </div>
+    </div>
+    
+    </div>
+
+    <!-- Footer
+    <footer>
+        <p>&copy; 2024 Stayeasy. All rights reserved.</p>
+    </footer>-->
+
+    <script>
+        function toggleMenu() {
+            const sideMenu = document.getElementById("sideMenu");
+            sideMenu.classList.toggle("active");
+        }
+
+        async function checkLogin() {
+            let response = await fetch("../server/session_check.php");
+            let result = await response.json();
+
+            if (result.status === "success") {
+                document.getElementById("authOptions").style.display = "none";
+                document.getElementById("profileSection").style.display = "block";
+                document.getElementById("usernameDisplay").innerText = result.username;
+
+                if (result.user_type === "owner") {
+                    document.getElementById("ownerLinks").style.display = "block";
+                } else {
+                    document.getElementById("studentLinks").style.display = "block";
+                }
+            } else {
+                document.getElementById("authOptions").style.display = "block";
+                document.getElementById("profileSection").style.display = "none";
+            }
+        }
+
+        // Call the function when page loads
+        checkLogin();
+
+        document.getElementById("logoutButton").addEventListener("click", async function () {
+            let response = await fetch("../server/logout.php", { method: "GET" });
+            let result = await response.json();
+
+            alert(result.message);
+            window.location.href = "homepage.html";
+        });
+
+        async function fetchOwnerProperties() {
+            let response = await fetch("../server/get_owner_listings.php");
+            let result = await response.json();
+            let myProperties = document.getElementById("myProperties");
+
+            if (result.status === "success" && result.properties.length > 0) {
+                myProperties.innerHTML += result.properties.map(property => `
+                    <div class="property">
+                        <p><strong>${property.title}</strong></p>
+                        <p class="description">${property.description}</p>
+                        <p class="price">Rent: ₹${property.rent}</p>
+                        <p><strong>College:</strong> ${property.college}</p>
+                        <p><strong>Address:</strong> ${property.address}</p>
+                        <p><strong>Facilities:</strong> ${property.facilities}</p>
+                        <p><strong>Contact:</strong> ${property.contact}</p>
+
+                        ${property.booking_status === "Booked" ? `
+                            <p class="booked-info">
+                                <strong>Booked By:</strong> ${property.booked_by} <br>
+                                <strong>Contact:</strong> ${property.booked_contact} <br>
+                                <strong>Move-In Date:</strong> ${property.booked_move_date}
+                            </p>
+                            <button disabled class="disabled-btn">Booked</button>
+                        ` : `
+                            <button onclick="openEditModal(
+                                ${property.id}, 
+                                '${encodeURIComponent(property.title)}',
+                                '${encodeURIComponent(property.description)}',
+                                '${encodeURIComponent(property.college)}',
+                                ${property.rent}, 
+                                '${encodeURIComponent(property.address)}', 
+                                '${encodeURIComponent(property.facilities)}',
+                                '${encodeURIComponent(property.contact)}'
+                            )">Edit</button>
+
+                            <button onclick="deleteProperty(${property.id})">Delete</button>
+                        `}
+                    </div>
+                `).join('');
+            }
+        }
+
+        async function fetchBookedOwnerProperties() {
+            let response = await fetch("../server/get_booked_owner_listings.php");
+            let result = await response.json();
+            let myProperties = document.getElementById("myProperties");
+
+            if (result.status === "success" && result.bookings.length > 0) {
+                myProperties.innerHTML += result.bookings.map(property => `
+                    <div class="property">
+                        <p><strong>${property.pg_title}</strong></p>
+                        <p class="price">Rent: ₹${property.rent}</p>
+                        <p><strong>Address:</strong> ${property.address}</p>
+                        <p><strong>Facilities:</strong> ${property.facilities}</p>
+                        <p><strong>Booked By:</strong> ${property.tenant_name} </p>
+                        <p><strong>Contact:</strong> ${property.tenant_contact} </p>
+                        <p><strong>Move-in Date:</strong> ${property.move_date} </p>
+                        <p><strong>Special Requests:</strong> ${property.notes} </p>
+                        
+                        <button class="disabled-btn" disabled>Booked</button>
+                    </div>
+                `).join('');
+            }
+        }
+
+        document.addEventListener("DOMContentLoaded", async () => {
+            document.getElementById("myProperties").innerHTML = ""; // Clear the content before appending
+            await fetchOwnerProperties();
+            await fetchBookedOwnerProperties();
+        });
+
+        function openEditModal(id, title, description, college, rent, address, facilities, contact) {
+            document.getElementById("edit-property-id").value = id;
+            document.getElementById("edit-title").value = decodeURIComponent(title);
+            document.getElementById("edit-description").value = decodeURIComponent(description);
+            document.getElementById("edit-college").value = decodeURIComponent(college);
+            document.getElementById("edit-rent").value = rent;
+            document.getElementById("edit-address").value = decodeURIComponent(address);
+            document.getElementById("edit-facilities").value = decodeURIComponent(facilities);
+            document.getElementById("edit-contact").value = decodeURIComponent(contact);
+
+            document.getElementById("editModal").style.display = "block"; // Show the modal
+        }
+
+
+        function closeModal() {
+            document.getElementById("editModal").style.display = "none";
+        }
+
+        async function updateProperty() {
+            let id = document.getElementById("edit-property-id").value;
+            let formData = new FormData();
+            formData.append("acc_id", id);
+            formData.append("title", document.getElementById("edit-title").value);
+            formData.append("description", document.getElementById("edit-description").value);
+            formData.append("address", document.getElementById("edit-address").value);
+            formData.append("rent", document.getElementById("edit-rent").value);
+            formData.append("college", document.getElementById("edit-college").value);
+            formData.append("facilities", document.getElementById("edit-facilities").value);
+            formData.append("contact", document.getElementById("edit-contact").value);
+
+            let response = await fetch("../server/update_owner_listing.php", {
+                method: "POST",
+                body: formData
+            });
+
+            let result = await response.json();
+            alert(result.message);
+            
+            if (result.status === "success") {
+                closeModal();
+                fetchOwnerProperties(); // Refresh properties after update
+            }
+        }
+
+        async function deleteProperty(acc_id) {
+            if (confirm("Are you sure you want to delete this property?")) {
+                let response = await fetch("../server/delete_owner_listing.php", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/x-www-form-urlencoded" },
+                    body: "acc_id=" + acc_id
+                });
+
+                let result = await response.json();
+                alert(result.message);
+                fetchOwnerProperties();
+            }
+        }
+        
+    </script>
+
+</body>
+</html>

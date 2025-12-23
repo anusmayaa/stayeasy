@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stayeasy - Profile</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        /* General Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: #f9f5f0;
+            color: #333;
+	    background-image:url('pic.jpg');
+	    background-size:cover;
+	    background-position:center;
+	    background-repeat: no-repeat;
+        }
+
+        /* Navbar */
+        .navbar {
+            background-color: #2f2d2e;
+            color: white;
+            padding: 15px;
+            display: flex;
+            align-items: center;
+            position: relative;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .navbar .hamburger {
+            position: absolute;
+            left: 15px;
+            font-size: 30px;
+            cursor: pointer;
+            color: white;
+        }
+
+        .navbar .logo {
+            font-size: 28px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin: 0 auto;
+            padding-left: 20px;
+        }
+
+        /* Welcome Banner */
+        .welcome-banner {
+            background-color: #79b198;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-bottom: 20px;
+            font-size: 22px;
+            letter-spacing: 1.5px;
+        }
+
+        /* Profile Section */
+        .profile-wrapper {
+            margin: 40px auto;
+            max-width: 90%;
+            padding: 20px;
+            background-color: #eae4d4;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            position: relative; /* Added for positioning the edit button */
+        }
+
+        .profile-wrapper h2 {
+            font-size: 28px;
+            color: #2c4949;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+        }
+
+        .profile-container {
+            display: flex;
+            justify-content: center;
+            flex-direction: column;
+            gap: 10px; /* Reduced space between labels and input boxes */
+            align-items: center;
+        }
+
+        .profile-container input {
+            width: 100%;
+            max-width: 600px;
+            padding: 15px;
+            border: none;
+            border-radius: 30px;
+            background-color: #fff;
+            color: #333;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+            outline: none;
+            font-size: 16px;
+        }
+
+        .profile-container label {
+            font-size: 18px;
+            color: #635d53;
+            margin-bottom: 5px; /* Reduced space between label and input */
+        }
+
+        .profile-container button {
+            padding: 15px 25px;
+            background-color: #79b198;
+            color: white;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+            font-size: 18px;
+            width: 100%;
+            max-width: 600px;
+            transition: background-color 0.3s;
+        }
+
+        .profile-container button:hover {
+            background-color: #2c4949;
+        }
+
+        /* Edit Button */
+        .edit-profile-button {
+            padding: 10px 20px;
+            background-color: #f0ad4e;
+            color: white;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+            font-size: 16px;
+            position: absolute; /* Absolute positioning */
+            top: 20px; /* Positioned at the top */
+            right: 20px; /* Positioned at the right */
+            transition: background-color 0.3s;
+        }
+
+        .edit-profile-button:hover {
+            background-color: #ec971f;
+        }
+
+	   /* Side Menu */
+        .side-menu {
+            height: 100%;
+            width: 0;
+            position: fixed;
+            top: 0;
+            left: 0;
+            background-color: #2f2d2e;
+            overflow-x: hidden;
+            transition: 0.5s;
+            padding-top: 60px;
+            box-shadow: 5px 0 15px rgba(0, 0, 0, 0.2);
+            z-index: 2000;  /* Ensure this is on top */
+        }
+
+        /* Trigger the side menu */
+        #sideMenu.active {
+            width: 250px;
+        }
+
+        .side-menu a {
+            padding: 15px 25px;
+            text-decoration: none;
+            font-size: 20px;
+            color: white;
+            display: block;
+            transition: 0.3s;
+        }
+
+        .side-menu a:hover {
+            background-color: #c9b180;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 15px;
+            right: 25px;
+            font-size: 36px;
+            color: white;
+        }
+
+        #sideMenu.active {
+            width: 250px;
+        }
+
+
+        /* Profile Selection */
+        .profile-selection {
+            display: flex;
+            justify-content: center;
+            margin: 30px 0;
+            gap: 20px;
+        }
+
+        .profile-selection button {
+            padding: 15px 25px;
+            background-color: #2c4949;
+            color: white;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+            font-size: 18px;
+            width: 200px;
+            transition: background-color 0.3s;
+        }
+
+        .profile-selection button:hover {
+            background-color: #79b198;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #2f2d2e;
+            color: white;
+            text-align: center;
+            padding: 20px 0;
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            box-shadow: 0 -2px 5px rgba(0, 0, 0, 0.2);
+        }
+
+        footer p {
+            margin: 0;
+            font-size: 16px;
+            letter-spacing: 1.2px;
+        }
+
+        /* Subtle Hints */
+        .hint {
+            color: #79b198;
+            font-style: italic;
+            font-size: 16px;
+        }
+
+        .profile-wrapper::before {
+            content: "Your StayEasy journey starts here!";
+            display: block;
+            text-align: center;
+            margin-bottom: 15px;
+            font-size: 20px;
+            color: #635d53;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navbar -->
+    <div class="navbar">
+        <span class="hamburger" onclick="toggleMenu()">&#9776;</span>
+        <div class="logo">Stayeasy</div>
+        <div id="authOptions">
+            <!-- Login/Signup buttons (Default) -->
+            <a href="login.html"><button>Login</button></a>
+            <a href="signup.html"><button>Sign Up</button></a>
+        </div>
+    
+        <div id="profileSection" style="display: none;">
+            
+            <span id="usernameDisplay"></span>
+            <button id="logoutButton">Logout</button>
+        </div>
+    </div>
+
+    <!-- Side Menu -->
+    <div id="sideMenu" class="side-menu">
+        <a href="javascript:void(0)" class="close-btn" onclick="toggleMenu()">&times;</a>
+        <a href="userprofile.html">Profile</a>
+        <a href="homepage.html">Home</a>
+        <div id="studentLinks" style="display: none;">
+            <a href="user_listings.html">My Listings</a>
+            <a href="buyproducts.html">Buy Items</a>
+            <a href="listproduct.html">Sell Items</a>
+        </div>
+        <div id="ownerLinks" style="display: none;">
+            <a href="addListing.html">List Property</a>
+            <a href="ownerlistings.html">My Properties and bookings</a>
+        </div>
+        <a href="aboutus.html">About Us</a>
+    </div>
+
+    <!-- Welcome Banner -->
+    <div class="welcome-banner">
+        Welcome to StayEasy! Manage your profile and enjoy student-friendly services.
+    </div>
+
+    <!-- Profile Selection -->
+    <div class="profile-selection">
+        <button onclick="selectProfile('student')">Profile</button>
+	<!--    <button onclick="selectProfile('owner')">Owner</button> -->
+    </div>
+
+    <!-- Profile Section -->
+    <div class="profile-wrapper">
+        <h2>Profile Details</h2>
+        <button class="edit-profile-button">Edit Profile</button>
+    
+        <div class="profile-container">
+            <label for="name">Full Name</label>
+            <input type="text" id="name" placeholder="Enter your full name">
+    
+            <label for="phone">Phone Number</label>
+            <input type="text" id="phone" placeholder="Enter your phone number">
+    
+            <label for="email">Email (Cannot be changed)</label>
+            <input type="email" id="email" readonly>
+    
+            <label for="username">Username</label>
+            <input type="text" id="username" placeholder="Enter new username">
+    
+            <button class="update-profile-button">Update Profile</button>
+            <p class="hint">Keep your StayEasy profile updated for the best experience!</p>
+        </div>
+    </div>   
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2024 StayEasy. All rights reserved.</p>
+    </footer>
+
+    <script>
+        function toggleMenu() {
+            const sideMenu = document.getElementById("sideMenu");
+            sideMenu.classList.toggle("active");
+        }
+
+        function selectProfile(profileType) {
+            alert("You have selected: " + profileType);
+        }
+
+        async function checkLogin() {
+            let response = await fetch("../server/session_check.php");
+            let result = await response.json();
+
+            if (result.status === "success") {
+                document.getElementById("authOptions").style.display = "none";
+                document.getElementById("profileSection").style.display = "block";
+                document.getElementById("usernameDisplay").innerText = result.username;
+
+                if (result.user_type === "owner") {
+                    document.getElementById("ownerLinks").style.display = "block";
+                } else {
+                    document.getElementById("studentLinks").style.display = "block";
+                }
+            } else {
+                document.getElementById("authOptions").style.display = "block";
+                document.getElementById("profileSection").style.display = "none";
+            }
+        }
+
+        // Call the function when page loads
+        checkLogin();
+
+
+        document.getElementById("logoutButton").addEventListener("click", async function () {
+            let response = await fetch("../server/logout.php", { method: "GET" });
+            let result = await response.json();
+
+            alert(result.message);
+            window.location.href = "homepage.html";
+        });
+
+        async function updateUserProfile() {
+            let formData = new FormData();
+            formData.append("name", document.getElementById("name").value);
+            formData.append("contact", document.getElementById("phone").value);
+            formData.append("username", document.getElementById("username").value);
+
+            let response = await fetch("../server/update_user_profile.php", {
+                method: "POST",
+                body: formData
+            });
+
+            let result = await response.json();
+            alert(result.message);
+        }
+
+        // Attach event listener to the update button
+        document.querySelector(".update-profile-button").addEventListener("click", updateUserProfile);
+
+        async function fetchUserProfile() {
+            let response = await fetch("../server/get_user_profile.php");
+            let result = await response.json();
+
+            if (result.status === "success") {
+                document.getElementById("name").value = result.user.name;
+                document.getElementById("phone").value = result.user.contact;
+                document.getElementById("email").value = result.user.email; // Read-only
+                document.getElementById("username").value = result.user.username;
+            } else {
+                alert(result.message);
+            }
+        }
+
+        // Load user profile on page load
+        fetchUserProfile();
+    </script>
+</body>
+
+</html>
+

@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Signup - Stayeasy</title>
+    
+    <style>
+        /* Global styles */
+        body, .navbar, footer {
+            background-color: #f7f5f3;
+            color: #333;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, Helvetica, sans-serif
+        }
+	body{
+	    background-image:url('pic2.jpg');
+	    background-size:cover;
+	    background-position:center;
+	    background-repeat: no-repeat;
+	}
+
+        .navbar {
+            background-color: #2f2d2e;
+            color: white;
+            padding: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            position: sticky;  /* Make it sticky */
+            top: 0;  /* Stick it to the top */
+            z-index: 1000;  /* Ensure it's on top of other elements */
+        }
+
+        .navbar .logo {
+            font-size: 28px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            flex-grow: 1;
+            text-align: center;
+        }
+
+	        /* Side Menu */
+        .side-menu {
+            height: 100%;
+            width: 0;
+            position: fixed;
+            top: 0;
+            left: 0;
+            background-color: #2f2d2e;
+            overflow-x: hidden;
+            transition: 0.5s;
+            padding-top: 60px;
+            box-shadow: 5px 0 15px rgba(0, 0, 0, 0.2);
+            z-index: 2000;  /* Ensure this is on top */
+        }
+
+        /* Trigger the side menu */
+        #sideMenu.active {
+            width: 250px;
+        }
+
+        .side-menu a {
+            padding: 15px 25px;
+            text-decoration: none;
+            font-size: 20px;
+            color: white;
+            display: block;
+            transition: 0.3s;
+        }
+
+        .side-menu a:hover {
+            background-color: #c9b180;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 15px;
+            right: 25px;
+            font-size: 36px;
+            color: white;
+        }
+
+        #sideMenu.active {
+            width: 250px;
+        }
+
+
+        
+        /* Form container styling */
+        .form-container {
+            max-width: 500px;
+            margin: 80px auto;
+            background-color: #fff;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .form-container:hover {
+            transform: translateY(-2px); /* Lift effect on hover */
+        }
+
+        .form-container h2 {
+            font-size: 28px;
+            text-align: center;
+            color: #2c4949;
+            margin-bottom: 30px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .form-container input, 
+        .form-container select {
+            width: 100%;
+            padding: 15px;
+            margin-bottom: 20px;
+            border: 1px solid #ccc;
+            border-radius: 30px;
+            outline: none;
+            font-size: 16px;
+            transition: border 0.3s ease;
+        }
+
+        .form-container input:focus,
+        .form-container select:focus {
+            border: 1px solid #79b198; /* Change border color on focus */
+            box-shadow: 0 0 5px rgba(121, 177, 152, 0.5); /* Soft shadow effect */
+        }
+
+        .form-container button {
+            width: 100%;
+            padding: 15px;
+            background-color: #79b198;
+            color: white;
+            border: none;
+            border-radius: 30px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: background-color 0.3s ease;
+        }
+
+        .form-container button:hover {
+            background-color: #2c4949;
+        }
+
+        .error-message {
+            color: red;
+            font-size: 14px;
+            margin-bottom: 15px;
+            display: none;
+        }
+
+        /* Hide owner-specific fields initially */
+        .owner-fields {
+            display: none;
+        }
+
+        footer {
+            padding: 20px;
+            background-color: #2f2d2e;
+            color: white;
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navbar -->
+    <div class="navbar">
+	    <!-- <span class="hamburger" onclick="toggleMenu()">&#9776;</span> -->
+        <div class="logo">Stayeasy</div>
+	              <!-- Side Menu -->
+    <!--<div id="sideMenu" class="side-menu">
+        <a href="javascript:void(0)" class="close-btn" onclick="toggleMenu()">&times;</a>
+        <a href="userprofile.html">Profile</a>
+<a href="homepage.html">Home</a>
+        <a href="homepage.html">Home</a>
+        <a href="marketplace.html">Buy Items</a>
+        <a href="listproduct.html">Sell Items</a>
+        <a href="aboutus.html">About Us</a>
+
+    </div>-->
+
+
+    </div>
+
+    <!-- Signup Form -->
+    <div class="form-container">
+        <h2>Sign Up</h2>
+        <form id="signupForm">
+            <input type="text" name="name" id="signupName" placeholder="Full Name" pattern="^[A-Za-z ]+$" title="Enter valid name" required>
+            <input type="text" name="contact" id="signupContact" placeholder="Contact Number" pattern="[0-9]{10}" title="Enter a valid 10-digit number" required>
+            <input type="email" name="email" id="signupEmail" placeholder="Email" required>
+            <input type="text" name="username" id="signupUsername" placeholder="Username" required>
+            <input type="password" name="password" id="signupPassword" placeholder="Password" required>
+            <input type="password" name="confirmPassword" id="signupConfirmPassword" placeholder="Confirm Password" required>
+        
+            <select name="userType" id="userType">
+                <option value="student">Sign up as Student</option>
+                <option value="owner">Sign up as Owner</option>
+            </select>
+        
+            <button type="submit">Sign Up</button>
+        </form>
+
+
+            <!-- Owner Specific Fields -->
+         <!--   <div id="ownerFields" class="owner-fields">
+                <input type="text" id="pgName" placeholder="PG/Hostel Name">
+                <input type="text" id="pgAddress" placeholder="PG/Hostel Address">
+                <input type="number" id="numRooms" placeholder="Number of Available Rooms">
+                <input type="text" id="rentRange" placeholder="Rent Range">
+	 </div> -->
+
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2024 Stayeasy. All rights reserved.</p>
+    </footer>
+
+    <script>
+        // Show or hide owner fields based on selected user type
+        function toggleUserTypeFields() {
+            const userType = document.getElementById('userType').value;
+            const ownerFields = document.getElementById('ownerFields');
+            
+            if (userType === 'owner') {
+                ownerFields.style.display = 'block';
+            } else {
+                ownerFields.style.display = 'none';
+            }
+        }
+
+        document.getElementById("signupForm").addEventListener("submit", async function (e) {
+            e.preventDefault();
+
+            let formData = new FormData(this);
+
+            let response = await fetch("../server/signup.php", {
+                method: "POST",
+                body: formData
+            });
+
+            let result = await response.json();
+            alert(result.message);
+
+            if (result.status === "success") {
+                window.location.href = "login.html";
+            }
+        });
+
+
+        // Validate signup form
+        function validateSignup() {
+            const name = document.getElementById('signupName').value;
+            const contact = document.getElementById('signupContact').value;
+            const email = document.getElementById('signupEmail').value;
+            const username = document.getElementById('signupUsername').value;
+            const password = document.getElementById('signupPassword').value;
+            const confirmPassword = document.getElementById('signupConfirmPassword').value;
+            const errorMessage = document.getElementById('error-message');
+
+            // Basic validation
+            if (name === '' || contact === '' || email === '' || username === '' || password === '' || confirmPassword === '') {
+                errorMessage.textContent = 'All fields are required!';
+                errorMessage.style.display = 'block';
+                return false;
+            }
+
+            if (password !== confirmPassword) {
+                errorMessage.textContent = 'Passwords do not match!';
+                errorMessage.style.display = 'block';
+                return false;
+            }
+
+            // Additional validation for owners
+            const userType = document.getElementById('userType').value;
+            if (userType === 'owner') {
+                const pgName = document.getElementById('pgName').value;
+                const pgAddress = document.getElementById('pgAddress').value;
+                const numRooms = document.getElementById('numRooms').value;
+                const rentRange = document.getElementById('rentRange').value;
+
+                if (pgName === '' || pgAddress === '' || numRooms === '' || rentRange === '') {
+                    errorMessage.textContent = 'Please fill out all owner-specific fields!';
+                    errorMessage.style.display = 'block';
+                    return false;
+                }
+            }
+
+            errorMessage.style.display = 'none';
+            return true;
+        }
+
+        function toggleMenu() {
+            const sideMenu = document.getElementById('sideMenu');
+            sideMenu.classList.toggle('active');
+        }
+    </script>
+</body>
+
+</html>
